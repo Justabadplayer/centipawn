@@ -19,7 +19,7 @@ export function UsernameImport({onImport}:{onImport:(pgn:string)=>void}) {
   return <section className="username-import" aria-label="Import a recent game">
     <label className="import-label" htmlFor="import-username">Import a recent game</label>
     <form className="import-form" onSubmit={e=>{e.preventDefault();void search()}}>
-      <select aria-label="Chess service" value={service} onChange={e=>{clearResults();setService(e.target.value as GameService)}}><option value="chesscom">Chess.com</option><option value="lichess">Lichess</option></select>
+      <select aria-label="Chess service" value={service} onChange={e=>{clearResults();setService(e.target.value as GameService)}}><option value="chesscom">Chess.com</option><option value="lichess">Lichess.org</option></select>
       <input id="import-username" placeholder="Username" autoComplete="off" spellCheck={false} value={username} onChange={e=>{clearResults();setUsername(e.target.value)}}/>
       <button type="submit" disabled={loading}>{loading?'Loading…':'Find games'}</button>
     </form>
