@@ -12,7 +12,7 @@ try {
  await page.goto('http://127.0.0.1:4173/');
  await page.locator('textarea').fill('1. e5 *');await page.getByRole('button',{name:'Analyze',exact:true}).click();assert.match(await page.locator('[role=alert]').innerText(),/Could not read/);
  await page.locator('textarea').fill('[White "Ralf"]\n[Black "Test"]\n[Result "1-0"]\n\n1. e4 {[%clk 0:04:59]} e5 2. Nf3 Nc6 1-0');await page.getByRole('button',{name:'Analyze',exact:true}).click();
- await page.getByRole('button',{name:'Settings'}).click();await page.locator('select').first().selectOption('12');await page.getByLabel('Pieces').selectOption('classic');assert.equal(await page.locator('.piece-image img').count(),0);await page.getByLabel('Pieces').selectOption('illustrated');assert.equal(await page.evaluate(()=>localStorage.getItem('centipawn-piece-style')),'illustrated');await page.getByRole('button',{name:'Settings'}).click();
+ await page.getByRole('button',{name:'Settings'}).click();await page.locator('select').first().selectOption('12');assert.equal(await page.getByLabel('Pieces').count(),0);await page.getByRole('button',{name:'Settings'}).click();
  assert.equal(await page.locator('.piece-image img').count(),32);for(const id of ['wp','wn','wb','wr','wq','wk','bp','bn','bb','br','bq','bk']){const response=await page.request.get(`http://127.0.0.1:4173/pieces/illustrated/${id}.png`);assert.equal(response.status(),200)}
  await page.screenshot({path:'/tmp/centipawn-illustrated.png'});
  await page.locator('.status').getByText('5 / 5 positions analyzed').waitFor({timeout:90000});
