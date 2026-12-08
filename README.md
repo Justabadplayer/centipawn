@@ -13,7 +13,7 @@ npm run dev
 
 Open the local address printed by Vite, paste a PGN, and choose Analyze. No account or API key is required. The single-threaded Stockfish WASM engine runs in a browser worker. Engine analysis can take substantial time on longer games, especially at higher depths.
 
-The board supports click-to-move, dragging, legal moves and promotion in a variation. Click a move or use the arrow keys to navigate the imported game. Flip the board with the flip control. A variation currently receives an evaluation after the original game's analysis finishes.
+The board supports click-to-move, dragging, legal moves and promotion in a variation. Click a move or use the arrow keys to navigate the imported game. Flip the board with the flip control. Exploring a variation pauses background game analysis and evaluates the selected variation position. Click moves in the engine line to explore that continuation; use the previous/next controls and Return to game to navigate.
 
 ## Testing and building
 
@@ -42,4 +42,6 @@ The bundled Stockfish.js binary is GPLv3. See [THIRD_PARTY_NOTICES.md](THIRD_PAR
 
 ## Highlights methodology
 
-Accuracy is the mean of `100 × (1 − expected score loss)` for each player’s moves, using the evaluation conversion documented above. A player’s accuracy appears only when every one of their moves has both position evaluations. It is an original estimate, not Chess.com accuracy. Classification counts update as evaluations arrive, by player and original-game move only. An em dash indicates missing evidence or an unsupported classification. Game ratings and opening, tactics, strategy, and endgame assessments are unavailable until validated models and detectors are implemented; they are never fabricated.
+Accuracy is the mean of `103.1668 × exp(−0.04354 × expected score loss in percentage points) − 3.1669` (clamped to 0–100), using the published Lichess move-accuracy curve for each player’s moves, using the evaluation conversion documented above. A player’s accuracy appears only when every one of their moves has both position evaluations. It is an original estimate, not Chess.com accuracy. Classification counts update as evaluations arrive, by player and original-game move only. An em dash indicates missing evidence or an unsupported classification. Game ratings and opening, tactics, strategy, and endgame assessments are unavailable until validated models and detectors are implemented; they are never fabricated.
+
+Brilliant is a conservative depth-18 heuristic requiring an engine-preferred, non-capturing piece move and an engine line that captures it and ends at least three pawns down in material. It is provisional, not Chess.com’s algorithm, and can miss sacrifices. Great is not yet detected.
