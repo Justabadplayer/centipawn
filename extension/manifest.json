@@ -1,0 +1,1 @@
+{"manifest_version":3,"name":"Centipawn Review","version":"0.1.0","description":"Open completed Chess.com games for local review in Centipawn.","action":{"default_popup":"popup.html"},"permissions":["activeTab","scripting","tabs"],"host_permissions":["https://api.chess.com/*","https://centipawn-analysis.pages.dev/*"],"background":{"service_worker":"background.js"}}

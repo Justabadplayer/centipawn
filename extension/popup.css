@@ -1,0 +1,2 @@
+body{width:280px;margin:0;background:#262522;color:#eee;font:13px system-ui;padding:14px}h1{font-size:17px;margin:0 0 10px}p{color:#bcbab3}textarea{box-sizing:border-box;width:100%;height:130px;background:#1c1c1b;color:white;border:1px solid #555;padding:8px;resize:vertical}button{width:100%;background:#7bac46;color:#fff;border:0;border-radius:4px;padding:10px;margin-top:9px;font-weight:700;cursor:pointer}#status{color:#ffc87b;margin-top:7px}.note{font-size:11px}
+details{margin-top:12px}summary{color:#bbb;cursor:pointer}details textarea{margin-top:10px}

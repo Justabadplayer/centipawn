@@ -1,0 +1,6 @@
+# Third-party notices
+
+- **Stockfish.js 17.1**, lightweight single-threaded WASM build, distributed under GPLv3. The license text is in `public/engine/COPYING.txt` and `LICENSE`. The installed npm package identifies upstream as https://github.com/nmrugg/stockfish.js and its npm metadata reports source commit `602fd7e1a571a2be71f242942db90483731f2a1f` (https://github.com/nmrugg/stockfish.js/tree/602fd7e1a571a2be71f242942db90483731f2a1f). Exact correspondence of this source, its neural-network files and all build materials with the bundled binaries requires verification before distribution.
+- **chess.js**: BSD 2-Clause; see `node_modules/chess.js/LICENSE` after installation.
+- **React and React DOM**: MIT; see their package license files after installation.
+- Development tools and transitive dependencies have their own licenses; inspect their package metadata before release.
