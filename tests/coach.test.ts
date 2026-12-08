@@ -1,0 +1,33 @@
+import {describe,it,expect} from 'vitest';
+import {Chess} from 'chess.js';
+import {coachText} from '../src/coach';
+import {parseGame,type Evaluation} from '../src/chess';
+const evaluation=(pv:string[],cp=0):Evaluation=>({depth:16,cp,pv});
+
+describe('evidence-based mistake coaching',()=>{
+ it('identifies the captured piece and square when no legal immediate recapture exists',()=>{
+  const move=parseGame('1. e4 d5 2. exd5 *').moves[2];
+  const text=coachText(move,'Mistake',evaluation(['g1f3']),evaluation(['d8d5','g1f3']));
+  expect(text).toContain('Qxd5');expect(text).toContain('pawn on d5');expect(text).toContain('no immediate legal recapture');expect(text).toContain('Nf3');
+ });
+ it('does not call a defended capture a free piece',()=>{
+  const move=parseGame('1. e4 d5 2. Nc3 *').moves[2];
+  const text=coachText(move,'Mistake',evaluation(['e4d5']),evaluation(['d5e4','c3e4']));
+  expect(text).toContain('pawn on e4');expect(text).toContain('Nxe4, recapturing');expect(text).not.toContain('hanging');
+ });
+ it('explains a legal immediate checkmate and the best alternative',()=>{
+  const move=parseGame('1. f3 e5 2. g4 *').moves[2];
+  const text=coachText(move,'Blunder',evaluation(['e2e4']),{depth:16,mate:-1,pv:['d8h4']});
+  expect(text).toContain('Qh4#');expect(text).toContain('checkmate');expect(text).toContain('e4');
+ });
+ it('never invents a tactical explanation for missing or illegal PVs',()=>{
+  const move=parseGame('1. e4 e5 2. Nf3 *').moves[2];
+  for(const pv of [[],['d8h4'],['invalid']]){const text=coachText(move,'Mistake',undefined,evaluation(pv));expect(text).toContain('does not show a clear tactical reason');expect(text).not.toContain('hanging')}
+ });
+ it('identifies the square of a pawn captured en passant',()=>{
+  const board=new Chess('7k/8/8/8/3p4/8/4P3/7K w - - 0 1');const move=board.move('e4');
+  const text=coachText(move,'Mistake',undefined,evaluation(['d4e3']));expect(text).toContain('pawn on e4');expect(text).toContain('dxe3');
+ });
+ it('does not suggest the played move as its own alternative',()=>{const move=parseGame('1. e4 *').moves[0];expect(coachText(move,'Mistake',evaluation(['e2e4']))).not.toContain('preferred e4')});
+ it('does not change non-mistake coaching',()=>{const move=parseGame('1. e4 *').moves[0];expect(coachText(move,'Best')).toContain('preferred move')});
+});
