@@ -36,7 +36,7 @@
 
 /* Compact site header aligns with the review workspace. */
 .site-header{height:42px;background:#20201e}
-.site-header-inner{height:100%;max-width:1600px;margin:0 auto;padding:0 14px;display:flex;align-items:center;justify-content:flex-end}
+.site-header-inner{height:100%;max-width:1600px;margin:0 auto;padding:0 14px;display:flex;align-items:center;justify-content:flex-start}
 .site-logo{display:flex;align-items:center;gap:6px;font-size:17px;font-weight:750;letter-spacing:-.4px;white-space:nowrap}
 .site-logo img{display:block;width:25px;height:25px;object-fit:contain}
 .landing{min-height:calc(100vh - 42px)}
