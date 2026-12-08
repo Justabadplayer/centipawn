@@ -12,6 +12,15 @@ try {
  await page.goto('http://127.0.0.1:4173/');
  await page.locator('textarea').fill('1. e5 *');await page.getByRole('button',{name:'Analyze',exact:true}).click();assert.match(await page.locator('[role=alert]').innerText(),/Could not read/);
  await page.locator('textarea').fill('[White "Ralf"]\n[Black "Test"]\n[Result "1-0"]\n\n1. e4 {[%clk 0:04:59]} e5 2. Nf3 Nc6 1-0');await page.getByRole('button',{name:'Analyze',exact:true}).click();
+ // Right-click annotations, right-drag arrows, and clean return to the opening page.
+ await page.locator('[data-board-square="e4"]').click({button:'right'});await page.locator('[data-board-square="d4"]').click({button:'right'});assert.equal(await page.locator('.annotation-square').count(),2);
+ const draw=async(from,to)=>{const a=await page.locator(`[data-board-square="${from}"]`).boundingBox(),b=await page.locator(`[data-board-square="${to}"]`).boundingBox();await page.mouse.move(a.x+a.width/2,a.y+a.height/2);await page.mouse.down({button:'right'});await page.mouse.move(b.x+b.width/2,b.y+b.height/2,{steps:4});await page.mouse.up({button:'right'})};
+ await draw('e2','e4');assert.equal(await page.locator('.user-arrows path[marker-end]').count(),1);assert.equal(await page.locator('.annotation-square').count(),2);
+ await page.locator('header strong').click();assert.equal(await page.locator('.annotation-square, .user-arrows').count(),0);
+ await page.getByRole('button',{name:'Flip board'}).first().click();await draw('g1','f3');assert.equal(await page.locator('.user-arrows path[marker-end]').count(),1);await page.getByRole('button',{name:'Flip board'}).first().click();assert.equal(await page.locator('.user-arrows').count(),0);
+ await page.getByRole('button',{name:'Centipawn home'}).click();assert.equal(await page.locator('textarea').inputValue(),'');
+ await page.locator('textarea').fill('1. e4 e5 1-0');await page.getByRole('button',{name:'Analyze',exact:true}).click();await page.getByRole('button',{name:'New game'}).click();assert.equal(await page.locator('textarea').inputValue(),'');
+ await page.locator('textarea').fill('[White "Ralf"]\n[Black "Test"]\n[Result "1-0"]\n\n1. e4 {[%clk 0:04:59]} e5 2. Nf3 Nc6 1-0');await page.getByRole('button',{name:'Analyze',exact:true}).click();
  await page.getByRole('button',{name:'Settings'}).click();await page.locator('select').first().selectOption('12');assert.equal(await page.getByLabel('Pieces').count(),0);await page.getByRole('button',{name:'Settings'}).click();
  assert.equal(await page.locator('.piece-image img').count(),32);for(const id of ['wp','wn','wb','wr','wq','wk','bp','bn','bb','br','bq','bk']){const response=await page.request.get(`http://127.0.0.1:4173/pieces/illustrated/${id}.png`);assert.equal(response.status(),200)}
  await page.screenshot({path:'/tmp/centipawn-illustrated.png'});
