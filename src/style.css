@@ -33,3 +33,14 @@
 .coach-avatar{width:76px;flex:0 0 76px;line-height:0}
 .bubble{position:relative;min-width:0}
 .bubble::before{content:"";position:absolute;left:-9px;bottom:35px;border-top:7px solid transparent;border-bottom:7px solid transparent;border-right:10px solid #f7f7f6;pointer-events:none}
+
+/* Compact site header aligns with the review workspace. */
+.site-header{height:42px;background:#20201e}
+.site-header-inner{height:100%;max-width:1600px;margin:0 auto;padding:0 14px;display:flex;align-items:center;justify-content:flex-end}
+.site-logo{display:flex;align-items:center;gap:6px;font-size:17px;font-weight:750;letter-spacing:-.4px;white-space:nowrap}
+.site-logo img{display:block;width:25px;height:25px;object-fit:contain}
+.landing{min-height:calc(100vh - 42px)}
+.workspace{min-height:calc(100vh - 42px)}
+.board-area{width:min(100%,calc(100vh - 128px))}
+.panel{height:calc(100vh - 52px)}
+@media(max-width:800px){.site-header-inner{padding:0 5px}.workspace{min-height:0}.board-area{width:min(100%,680px)}.panel{height:700px}}
