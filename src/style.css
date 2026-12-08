@@ -10,3 +10,12 @@
 .piece.piece-image{width:100%;height:100%;filter:none;text-shadow:none;display:grid;place-items:center}
 .piece-image img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
 .promotion-piece{display:block;width:52px;height:52px;object-fit:contain}
+/* Classification icons and the compact original-game summary. */
+.badge{position:absolute;top:-7%;right:-7%;width:38%;height:auto;aspect-ratio:1;z-index:6;pointer-events:none}
+.movebadge{display:inline-block;vertical-align:middle;margin-right:5px}
+.highlights-summary{flex:1;overflow:auto;background:#272523;padding:8px 15px;font-size:13px}
+.summary-head,.summary-row,.summary-value-row{display:grid;grid-template-columns:minmax(90px,1fr) 56px 28px 56px;align-items:center;gap:6px}
+.summary-head{padding:4px 0 10px;text-align:center;color:#ddd}.summary-head strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.summary-section{border-top:1px solid #3a3835;padding:9px 0}
+.summary-row{width:100%;min-height:31px;background:transparent;padding:2px 0;text-align:center;font-size:13px;font-weight:650}.summary-row>span:first-child{text-align:left;color:#eee}.summary-row svg{justify-self:center}.summary-row:focus-visible{outline:1px solid #ddd}.category-row{cursor:default}
+.summary-value-row{text-align:center;min-height:47px}.summary-value-row>b{text-align:left}.summary-value{padding:8px 3px;border-radius:5px;font-weight:700}.white-value{background:#fff;color:#222}.black-value{background:#41413f;color:#fff}

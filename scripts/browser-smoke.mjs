@@ -17,6 +17,15 @@ try {
  await page.screenshot({path:'/tmp/centipawn-illustrated.png'});
  await page.locator('.status').getByText('5 / 5 positions analyzed').waitFor({timeout:90000});
  assert.deepEqual(await page.locator('.coord.rank').allTextContents(),['8','7','6','5','4','3','2','1']);assert.deepEqual(await page.locator('.coord.file').allTextContents(),['a','b','c','d','e','f','g','h']);
+ await page.getByRole('button',{name:'Highlights'}).click();
+ assert.equal(await page.locator('.summary-row button').count(),0);
+ assert.equal(await page.locator('button.summary-row').count(),10);
+ assert.deepEqual(await page.locator('button.summary-row > span:first-child').allTextContents(),['Brilliant','Great','Book','Best','Excellent','Good','Inaccuracy','Mistake','Miss','Blunder']);
+ assert.equal(await page.locator('button.summary-row').first().locator('svg circle').getAttribute('fill'),'#26C2A3');
+ assert.match(await page.locator('.summary-value').first().innerText(),/\d+\.\d%/);
+ await page.screenshot({path:'/tmp/centipawn-highlights.png'});
+ assert.equal(await page.locator('.category-row').count(),4);await page.setViewportSize({width:390,height:844});assert.equal(await page.locator('button.summary-row').count(),10);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);await page.setViewportSize({width:1280,height:720});
+ await page.getByRole('button',{name:'Highlights'}).click();
  assert.notEqual(await page.locator('.eval-number').innerText(),'—');await page.getByRole('button',{name:'Explain',exact:true}).click();assert.equal(await page.locator('.arrows').count(),1);
  await page.locator('.movelist button').first().click();assert.equal(await page.locator('.square[aria-label=\"e4 white p\"] .badge').count(),1);assert.equal(await page.locator('.square[aria-label=\"e4 white p\"] img').count(),1);assert.match(await page.locator('.bubble').innerText(),/e4/);assert.equal(await page.locator('.clock').last().innerText(),'0:04:59');
  await page.getByRole('button',{name:'Flip board'}).first().click();assert.match(await page.locator('.board .square').first().getAttribute('aria-label'),/^h1/);assert.deepEqual(await page.locator('.coord.rank').allTextContents(),['1','2','3','4','5','6','7','8']);assert.deepEqual(await page.locator('.coord.file').allTextContents(),['h','g','f','e','d','c','b','a']);

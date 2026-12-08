@@ -39,3 +39,7 @@ The unpacked `extension/` project tries to find the current Chess.com game in a 
 ## Licensing
 
 The bundled Stockfish.js binary is GPLv3. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), the included license, and the linked upstream source. Corresponding-source and asset-license verification must be finished before publishing.
+
+## Highlights methodology
+
+Accuracy is the mean of `100 × (1 − expected score loss)` for each player’s moves, using the evaluation conversion documented above. A player’s accuracy appears only when every one of their moves has both position evaluations. It is an original estimate, not Chess.com accuracy. Classification counts update as evaluations arrive, by player and original-game move only. An em dash indicates missing evidence or an unsupported classification. Game ratings and opening, tactics, strategy, and endgame assessments are unavailable until validated models and detectors are implemented; they are never fabricated.
