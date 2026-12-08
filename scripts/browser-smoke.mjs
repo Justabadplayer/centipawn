@@ -16,8 +16,8 @@ try {
  assert.equal(await page.locator('.piece-image img').count(),32);for(const id of ['wp','wn','wb','wr','wq','wk','bp','bn','bb','br','bq','bk']){const response=await page.request.get(`http://127.0.0.1:4173/pieces/illustrated/${id}.png`);assert.equal(response.status(),200)}
  await page.screenshot({path:'/tmp/centipawn-illustrated.png'});
  await page.locator('.status').getByText('5 / 5 positions analyzed').waitFor({timeout:90000});
- assert.equal(await page.locator('.arrows').count(),1);const arrowBefore=await page.locator('.arrows line').getAttribute('x1');await page.getByRole('button',{name:'Settings'}).click();await page.getByLabel('Best move arrow').uncheck();assert.equal(await page.locator('.arrows').count(),0);await page.getByLabel('Best move arrow').check();await page.getByRole('button',{name:'Settings'}).click();assert.equal(await page.locator('.arrows').count(),1);
- await page.getByRole('button',{name:'Flip board'}).first().click();assert.notEqual(await page.locator('.arrows line').getAttribute('x1'),arrowBefore);await page.getByRole('button',{name:'Flip board'}).first().click();
+ assert.equal(await page.locator('.arrows').count(),1);const arrowBefore=await page.locator('.arrows .engine-arrow').getAttribute('d');await page.getByRole('button',{name:'Settings'}).click();await page.getByLabel('Best move arrow').uncheck();assert.equal(await page.locator('.arrows').count(),0);await page.getByLabel('Best move arrow').check();await page.getByRole('button',{name:'Settings'}).click();assert.equal(await page.locator('.arrows').count(),1);
+ await page.getByRole('button',{name:'Flip board'}).first().click();assert.notEqual(await page.locator('.arrows .engine-arrow').getAttribute('d'),arrowBefore);await page.getByRole('button',{name:'Flip board'}).first().click();
  assert.deepEqual(await page.locator('.coord.rank').allTextContents(),['8','7','6','5','4','3','2','1']);assert.deepEqual(await page.locator('.coord.file').allTextContents(),['a','b','c','d','e','f','g','h']);
  await page.getByRole('button',{name:'Highlights'}).click();
  assert.equal(await page.locator('.summary-row button').count(),0);
