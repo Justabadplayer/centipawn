@@ -1,6 +1,6 @@
 # Implementation status
 
-This is an honest progress record for the initial, uncommitted implementation. Unchecked items are not implemented or not adequately verified. Do not deploy as a completed product.
+This is an honest progress record for the initial implementation. Unchecked items are not implemented or not adequately verified. Do not deploy as a completed product.
 
 ## Implemented and checked
 
@@ -27,4 +27,4 @@ This is an honest progress record for the initial, uncommitted implementation. U
 - [ ] Verify automated Chess.com public archive extraction on actual completed-game pages and rejection of ongoing games. An initial user-triggered archive lookup and pasted-PGN fallback are implemented, but neither has been tested in an installed extension. The fallback Result header is user-supplied and not independent completion evidence.
 - [ ] Full Chrome/Edge extension-to-deployed-website testing, complete desktop/mobile browser suite, error recovery and stress tests.
 - [ ] Verify exact corresponding Stockfish source, build materials, and distribution compliance; review all third-party notices before release.
-- [ ] Production deployment and URL verification. The GitHub repository was empty; nothing has been committed or deployed.
+- [ ] Production deployment and URL verification. The source is on GitHub; no deployment has been verified.
