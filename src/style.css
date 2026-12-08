@@ -28,3 +28,8 @@
 .theory-line a{color:#d5a57d;margin-left:5px;font-size:11px}
 .controls button{display:grid;place-items:center;color:#c5c5c2;box-shadow:0 2px 3px #0003,inset 0 1px 0 #ffffff08}.controls button:hover{background:#41413f}.controls svg{width:24px;height:24px;filter:drop-shadow(0 1px 1px #0004)}.panel header .icon-button{display:grid;place-items:center}.panel header .icon-button svg{width:20px;height:20px;filter:drop-shadow(0 1px 1px #0004)}
 .landing-credits{position:absolute;bottom:14px;right:18px;color:#aaa;font-size:11px}
+
+/* Coach portrait and speech-bubble pointer. */
+.coach-avatar{width:76px;flex:0 0 76px;line-height:0}
+.bubble{position:relative;min-width:0}
+.bubble::before{content:"";position:absolute;left:-9px;bottom:35px;border-top:7px solid transparent;border-bottom:7px solid transparent;border-right:10px solid #f7f7f6;pointer-events:none}
