@@ -6,3 +6,4 @@
 - Development tools and transitive dependencies have their own licenses; inspect their package metadata before release.
 
 - **Illustrated chess pieces** (`public/pieces/illustrated/`): artwork provided by Ralf Ceralde, who states he created the images. Used in Centipawn at his request.
+- **Opening positions**: generated from lichess-org/chess-openings, commit 48a8c0e733facfdc9a3723fe882e51ec28014074, CC0 1.0; https://github.com/lichess-org/chess-openings. Membership denotes a move in a named opening line, not Chess.com's opening book.

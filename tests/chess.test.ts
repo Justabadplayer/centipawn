@@ -9,8 +9,8 @@ describe('PGN parsing and navigation',()=>{
  it('rejects illegal alternative moves',()=>{const c=new Chess();expect(moveInFen(c.fen(),'e2','e5')).toBeNull();expect(moveInFen(c.fen(),'e2','e4')?.san).toBe('e4')});
 });
 describe('evaluation and move quality',()=>{
- it('uses the moving player perspective for White and Black',()=>{const g=parseGame('1. e4 e5 *');expect(classify({cp:100,depth:16,pv:[]},{cp:-400,depth:16,pv:[]},g.moves[0])).toBe('Blunder');expect(classify({cp:-100,depth:16,pv:[]},{cp:400,depth:16,pv:[]},g.moves[1])).toBe('Blunder')});
- it('recognizes the engine preferred move',()=>{const m=parseGame('1. e4 *').moves[0];expect(classify({cp:30,depth:16,pv:[],bestmove:'e2e4'},{cp:28,depth:16,pv:[]},m)).toBe('Best')});
+ it('uses the moving player perspective for White and Black',()=>{const g=parseGame('[SetUp "1"]\n[FEN "7k/8/8/8/8/8/P7/7K w - - 0 1"]\n\n1. a4 Kh7 *');expect(classify({cp:100,depth:16,pv:[]},{cp:-400,depth:16,pv:[]},g.moves[0])).toBe('Blunder');expect(classify({cp:-100,depth:16,pv:[]},{cp:400,depth:16,pv:[]},g.moves[1])).toBe('Blunder')});
+ it('recognizes the engine preferred move',()=>{const m=parseGame('[SetUp "1"]\n[FEN "7k/8/8/8/8/8/P7/7K w - - 0 1"]\n\n1. a4 *').moves[0];expect(classify({cp:30,depth:16,pv:[],bestmove:'a2a4'},{cp:28,depth:16,pv:[]},m)).toBe('Best')});
  it('formats scores and legal continuation moves',()=>{expect(formatEval({depth:16,pv:[],mate:-3})).toBe('-M3');expect(formatUci(new Chess().fen(),['e2e4','e7e5','g1f3'])).toBe('e4 e5 Nf3')});
 });
 
