@@ -26,3 +26,4 @@
 .saved-lines{padding:4px 15px;font-size:12px;color:#aaa;display:flex;gap:5px;align-items:center;overflow-x:auto;white-space:nowrap}.saved-lines button{background:#383733;padding:4px 6px;border-radius:3px;font-size:12px}
 .explain-alternative{background:transparent;color:#527c31;padding:5px 0 0;font-size:12px;font-weight:700;text-decoration:underline}
 .theory-line a{color:#d5a57d;margin-left:5px;font-size:11px}
+.controls button{display:grid;place-items:center;color:#c5c5c2;box-shadow:0 2px 3px #0003,inset 0 1px 0 #ffffff08}.controls button:hover{background:#41413f}.controls svg{width:24px;height:24px;filter:drop-shadow(0 1px 1px #0004)}.panel header .icon-button{display:grid;place-items:center}.panel header .icon-button svg{width:20px;height:20px;filter:drop-shadow(0 1px 1px #0004)}
