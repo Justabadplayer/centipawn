@@ -1,0 +1,4 @@
+Masters opening database: whatsthisposition by acunli, snapshot bc539a21f8e830474ed91f4dd0cd90e8dde95efe, https://github.com/acunli/whatsthisposition/tree/bc539a21f8e830474ed91f4dd0cd90e8dde95efe
+Database license: Creative Commons Attribution-ShareAlike 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+Source data: Lichess broadcast database, https://database.lichess.org/#broadcasts (CC BY-SA 4.0); Lichess Elite Database, https://database.nikonoel.fr/ (from the CC0 Lichess database).
+The masters-book file is an unmodified copy; Centipawn integrates it with its existing named opening lines and engine review. The named-opening snapshot comes from lichess-org/chess-openings, CC0.
