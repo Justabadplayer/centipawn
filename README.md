@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open the local address printed by Vite, paste a PGN, and choose Analyze. No account or API key is required. The single-threaded Stockfish WASM engine runs in a browser worker. Engine analysis can take substantial time on longer games, especially at higher depths.
+Open the local address printed by Vite, search for a Chess.com or Lichess username and select a recent completed standard game, or paste a PGN and choose Analyze. The username lookup uses public game APIs (up to 20 games; Chess.com searches the latest three available archive months). No account or API key is required. The single-threaded Stockfish WASM engine runs in a browser worker. Engine analysis can take substantial time on longer games, especially at higher depths.
 
 The board supports click-to-move, dragging, legal moves and promotion in a variation. Click a move or use the arrow keys to navigate the imported game. Flip the board with the flip control. Exploring a variation pauses background game analysis and evaluates the selected variation position. Click moves in the engine line to explore that continuation; use the previous/next controls and Return to game to navigate.
 
