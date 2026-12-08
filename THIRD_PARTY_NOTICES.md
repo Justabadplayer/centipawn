@@ -4,3 +4,5 @@
 - **chess.js**: BSD 2-Clause; see `node_modules/chess.js/LICENSE` after installation.
 - **React and React DOM**: MIT; see their package license files after installation.
 - Development tools and transitive dependencies have their own licenses; inspect their package metadata before release.
+
+- **Illustrated chess pieces** (`public/pieces/illustrated/`): artwork provided by Ralf Ceralde, who states he created the images. Used in Centipawn at his request.
