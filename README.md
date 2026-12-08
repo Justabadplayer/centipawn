@@ -48,4 +48,4 @@ Brilliant is a conservative depth-18 heuristic requiring an engine-preferred, no
 
 The board shows the engine’s best-move arrow for the selected analyzed position by default. It can be turned off in Settings. Click a move in any engine line to explore it. Up to three ranked candidate lines are shown when the engine returns them. Variations are preserved while the game is open.
 
-The MultiPV review and critical-position refinement are independently implemented, informed by the architecture documented in [whatsthisposition](https://github.com/acunli/whatsthisposition) (GPL-3.0-or-later). The opening display includes master-game move frequencies where its dataset has sufficient coverage. Coaching and tactical labels remain provisional.
+The MultiPV review and critical-position refinement are independently implemented, informed by the architecture documented in [whatsthisposition](https://github.com/acunli/whatsthisposition) (GPL-3.0-or-later). The master opening database includes move frequencies where its dataset has sufficient coverage. Coaching and tactical labels remain provisional.
