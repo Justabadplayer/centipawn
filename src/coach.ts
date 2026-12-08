@@ -6,7 +6,8 @@ export function coachText(move:Move, quality?:Classification, before?:Evaluation
  const after=new Chess(move.after);
  if(after.isCheckmate()) return `${move.san} delivers checkmate.`;
  const details:string[]=[];
- if(quality==='Brilliant')details.push('Stockfish’s continuation shows a piece sacrifice that keeps the position playable. This assessment is provisional.');
+ if(quality==='Great'&&before?.lines?.[1]){const alternative=formatUci(move.before,before.lines[1].pv,1);details.push(alternative?`Stockfish's next-best option, ${alternative}, scores substantially worse at this search depth.`:'Stockfish’s next-best option scores substantially worse at this search depth.')}
+ else if(quality==='Brilliant')details.push('Stockfish’s continuation shows a piece sacrifice that keeps the position playable. This assessment is provisional.');
  else if(quality==='Miss'&&before?.mate!=null)details.push(`Stockfish found a forced mate before this move, but the continuation played no longer shows it.`);
  if(after.isCheck())details.push(`${move.san} gives check.`);
  else if(move.flags.includes('k')||move.flags.includes('q'))details.push(`${move.san} castles the king and rook.`);

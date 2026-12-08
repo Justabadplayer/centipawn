@@ -21,3 +21,7 @@
 .summary-value-row{text-align:center;min-height:47px}.summary-value-row>b{text-align:left}.summary-value{padding:8px 3px;border-radius:5px;font-weight:700}.white-value{background:#fff;color:#222}.black-value{background:#41413f;color:#fff}
 .wordmark{display:flex;align-items:center;gap:5px}.wordmark-piece{width:27px;height:27px;object-fit:contain}.avatar img{width:100%;height:100%;object-fit:contain}.coach-avatar img{display:block;width:100%;height:auto;object-fit:contain}
 .engine-line{padding:8px 15px;font-size:12px;color:#aaa;border-bottom:1px solid #343430}.engine-line strong{display:block;margin-bottom:5px}.engine-line button,.variation button{background:#383733;border-radius:3px;margin:2px 3px 2px 0;padding:4px 6px;font-size:12px}.variation .variation-active{background:#6d8b50;color:white}
+.engine-candidate{display:flex;align-items:center;overflow-x:auto;white-space:nowrap;scrollbar-width:thin}.candidate-score{min-width:43px;text-align:center;color:#ddd;font-variant-numeric:tabular-nums;font-weight:700}
+.theory-line{padding:6px 15px;color:#aaa;font-size:12px}.theory-line button{margin-left:7px;background:transparent;color:#d5a57d;padding:2px}.theory-line small{display:block;margin-top:3px}
+.saved-lines{padding:4px 15px;font-size:12px;color:#aaa;display:flex;gap:5px;align-items:center;overflow-x:auto;white-space:nowrap}.saved-lines button{background:#383733;padding:4px 6px;border-radius:3px;font-size:12px}
+.explain-alternative{background:transparent;color:#527c31;padding:5px 0 0;font-size:12px;font-weight:700;text-decoration:underline}
