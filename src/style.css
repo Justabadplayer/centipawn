@@ -19,3 +19,4 @@
 .summary-section{border-top:1px solid #3a3835;padding:9px 0}
 .summary-row{width:100%;min-height:31px;background:transparent;padding:2px 0;text-align:center;font-size:13px;font-weight:650}.summary-row>span:first-child{text-align:left;color:#eee}.summary-row svg{justify-self:center}.summary-row:focus-visible{outline:1px solid #ddd}.category-row{cursor:default}
 .summary-value-row{text-align:center;min-height:47px}.summary-value-row>b{text-align:left}.summary-value{padding:8px 3px;border-radius:5px;font-weight:700}.white-value{background:#fff;color:#222}.black-value{background:#41413f;color:#fff}
+.wordmark{display:flex;align-items:center;gap:5px}.wordmark-piece{width:27px;height:27px;object-fit:contain}.avatar img{width:100%;height:100%;object-fit:contain}.coach-avatar img{display:block;width:100%;height:auto;object-fit:contain}
