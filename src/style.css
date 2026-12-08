@@ -65,3 +65,7 @@
 .site-logo:focus-visible{outline:2px solid #a8c988;outline-offset:3px}
 .annotation-square{position:absolute;inset:0;background:rgba(230,55,52,.55);z-index:1;pointer-events:none}
 .user-arrows{z-index:4}
+
+/* Keep the bottom clock and board flip control together. */
+.player .icon-button[aria-label="Flip board"]{margin-left:auto}
+.player .icon-button[aria-label="Flip board"] + .clock{margin-left:0}
