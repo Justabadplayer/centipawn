@@ -8,6 +8,8 @@ The goal is reliable, local, evidence-backed review. Items below distinguish imp
 - [x] Show target and attacker highlights from the same evidence used by the coach.
 - [x] Describe a narrow checking fork only when the same checking piece captures another piece in a legal engine continuation.
 - [x] List up to three provisional critical moments with matching-depth evaluations; offer solution navigation from the retry flow.
+- [x] Summarize repeated, individually supported defender and checking-fork observations without claiming forced material loss.
+- [x] Allow Miss for a lost engine-reported mate even if a large advantage remains, when searches have matching depth.
 - [x] Do not label a move Best, Great, or Brilliant when the adjacent evaluation indicates a substantial loss.
 - [x] Preserve evaluated game positions in memory across variation navigation, including when IndexedDB is unavailable.
 - [x] Gracefully fall back when browser preference storage is blocked; wait for cache writes to finish.
@@ -21,7 +23,7 @@ The goal is reliable, local, evidence-backed review. Items below distinguish imp
 - [ ] Detect and validate additional tactical motifs, compensation, missed material and defensive opportunities without equating a legal capture with a forced win.
 - [ ] Rework and calibrate mate transitions, Brilliant, Great and Miss; review accuracy stability across depths.
 - [ ] Benchmark a fast initial pass and selective MultiPV against the existing search; implement safe prioritization, bounded caching and user-facing retry after worker failures; validate cancellation in a real browser.
-- [ ] Validate the provisional critical-moment ranking against a representative game corpus; add evidence-backed summaries and carefully validated positional coaching.
+- [ ] Validate the provisional critical-moment ranking against a representative game corpus; expand and validate summaries and add carefully validated positional coaching.
 - [ ] Validate retry, variation and annotations in real browsers and on mobile, including alternate moves, promotions and accessibility.
 - [ ] Verify public imports, installed-extension transfer, deployed Pages build, exact Stockfish corresponding source and all asset licenses.
 
