@@ -1,0 +1,25 @@
+# Coaching overhaul status
+
+The goal is reliable, local, evidence-backed review. Items below distinguish implemented code from validated coverage; an unchecked item is not complete.
+
+## Implemented
+
+- [x] Compare a legal capture in the played position with the same capture before the move. Explain a lost defender only when the moved piece could legally recapture before the move and no immediate recapture remains afterward.
+- [x] Show target and attacker highlights from the same evidence used by the coach.
+- [x] Do not label a move Best, Great, or Brilliant when the adjacent evaluation indicates a substantial loss.
+- [x] Preserve evaluated game positions in memory across variation navigation, including when IndexedDB is unavailable.
+- [x] Gracefully fall back when browser preference storage is blocked; wait for cache writes to finish.
+- [x] Add a provisional retry flow, hints and depth-matched expected-score comparison. A close result is not a guarantee of equal objective strength.
+- [x] Add unit tests for defender evidence, false positives, contradictory Best labels, and retry comparisons.
+
+## Still required
+
+- [ ] Establish a licensed, independently reviewed tactical corpus and measure precision, recall, relevance, abstention, latency, and memory on desktop and mobile.
+- [ ] Detect and validate additional tactical motifs, compensation, missed material and defensive opportunities without equating a legal capture with a forced win.
+- [ ] Rework and calibrate mate transitions, Brilliant, Great and Miss; review accuracy stability across depths.
+- [ ] Benchmark a fast initial pass and selective MultiPV against the existing search; implement safe prioritization, cancellation, cache bounds and worker recovery.
+- [ ] Add evidence-backed critical moments and summaries, and carefully validated positional coaching.
+- [ ] Validate retry, variation and annotations in real browsers and on mobile, including alternate moves, promotions and accessibility.
+- [ ] Verify public imports, installed-extension transfer, deployed Pages build, exact Stockfish corresponding source and all asset licenses.
+
+The implemented detector describes a legal capture and the absence of an immediate legal recapture. It does not claim the capture wins material or that other defensive resources fail. The current single-PV continuation is not a proof that a tactic is forced.
