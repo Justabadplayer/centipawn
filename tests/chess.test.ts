@@ -18,3 +18,10 @@ describe('coaching facts',()=>{
  it('describes verified checkmate without inventing a tactic',async()=>{const {coachText}=await import('../src/coach');const game=parseGame('1. f3 e5 2. g4 Qh4# 0-1');expect(coachText(game.moves[3])).toContain('checkmate')});
  it('extracts clock times from move comments',()=>{const game=parseGame('1. e4 {[%clk 0:04:59]} e5 {[%clk 0:04:58]} *');expect(game.clocks[1]).toBe('0:04:59');expect(game.clocks[2]).toBe('0:04:58')});
 });
+
+describe('contradictory engine results',()=>{
+ it('does not call the engine move Best when its resulting position loses substantially',()=>{
+  const move=parseGame('1. e4 *').moves[0];
+  expect(classify({cp:100,depth:16,pv:['e2e4'],bestmove:'e2e4'},{cp:-700,depth:16,pv:[]},move,false)).toBe('Blunder');
+ });
+});

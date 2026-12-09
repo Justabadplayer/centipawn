@@ -1,5 +1,6 @@
 import {Chess,type Move,type Square} from 'chess.js';
 import {formatUci,type Evaluation,type Classification} from './chess';
+import {tacticalEvidence} from './coaching/evidence';
 
 const names:Record<string,string>={p:'pawn',n:'knight',b:'bishop',r:'rook',q:'queen',k:'king'};
 const errors:Classification[]=['Inaccuracy','Mistake','Miss','Blunder'];
@@ -58,7 +59,7 @@ export function coachText(move:Move, quality?:Classification, before?:Evaluation
  if(quality&&errors.includes(quality)) {
   const details:string[]=[];
   if(quality==='Miss'&&before?.mate!=null)details.push('Stockfish found a forced mate before this move, but no longer sees it afterward.');
-  const reason=consequence(move,afterEval);if(reason)details.push(reason);
+  const reason=tacticalEvidence(move,afterEval)?.text ?? consequence(move,afterEval);if(reason)details.push(reason);
   else details.push(`Stockfish evaluates the position as less favorable after ${move.san}, but the available line does not show a clear tactical reason.`);
   if(before?.depth && before.pv.length && before.pv[0]!==move.lan){const alternative=formatUci(move.before,before.pv,1);if(alternative)details.push(`Stockfish preferred ${alternative} before this move.`)}
   return details.join(' ');
