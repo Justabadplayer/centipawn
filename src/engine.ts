@@ -52,7 +52,7 @@ export class Engine {
    resolve({...this.current,bestmove,lines});
   }
  }
- async search(fen:string, depth:number, history?:{startFen:string,moves:string[]}):Promise<Evaluation>{
+ async search(fen:string, depth:number, history?:{startFen:string,moves:string[]}, multipv=3):Promise<Evaluation>{
   await this.ready;
   if(this.stopped)throw new Error('Engine search cancelled');
   if(this.pending)throw new Error('Engine already analyzing');
@@ -62,7 +62,7 @@ export class Engine {
    this.timer=setTimeout(()=>this.fail(new Error('Engine search timed out.')),90000);
    try{
     this.worker.postMessage('ucinewgame');
-    this.worker.postMessage('setoption name MultiPV value 3');
+    this.worker.postMessage(`setoption name MultiPV value ${Math.max(1,Math.min(3,Math.floor(multipv)||1))}`);
     this.worker.postMessage(history?`position fen ${history.startFen}${history.moves.length?` moves ${history.moves.join(' ')}`:''}`:`position fen ${fen}`);
     this.worker.postMessage(`go depth ${depth}`);
    }catch{this.fail(new Error('Unable to start engine search.'));}

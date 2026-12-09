@@ -10,3 +10,19 @@ describe('engine lines and critical decisions',()=>{
 describe('opening classification safety',()=>{
  it('does not call a known opening move book when evaluations show a major loss',async()=>{const {classify}=await import('../src/chess');const move=parseGame('1. e4 *').moves[0];expect(classify(e(200),e(-800),move)).toBe('Blunder')});
 });
+
+describe('great move safeguards',()=>{
+ it('permits a consequential capture when independent engine results agree',()=>{
+  const move=parseGame('[SetUp "1"]\n[FEN "7k/p7/8/8/8/8/8/R6K w - - 0 1"]\n\n1. Rxa7 *').moves[0];
+  const before={...e(0),bestmove:move.lan,lines:[{...e(0),pv:[move.lan]},{...e(-400),pv:['h1g2']}]};
+  expect(isGreatMove(move,before,e(0))).toBe(true);
+  expect(isGreatMove(move,before,{...e(0),depth:16})).toBe(false);
+  expect(isGreatMove(move,before,e(-500))).toBe(false);
+ });
+});
+
+it('does not award Great when there is only one legal move',()=>{
+ const move=parseGame('[SetUp "1"]\n[FEN "8/8/8/8/8/8/5k2/6rK w - - 0 1"]\n\n1. Kh2 *').moves[0];
+ const before={...e(0),bestmove:move.lan,lines:[{...e(0),pv:[move.lan]},{...e(-400),pv:['h1g1']}]};
+ expect(isGreatMove(move,before,e(0))).toBe(false);
+});

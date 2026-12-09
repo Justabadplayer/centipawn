@@ -44,7 +44,7 @@ The bundled Stockfish.js binary is GPLv3. See [THIRD_PARTY_NOTICES.md](THIRD_PAR
 
 Accuracy is the mean of `103.1668 × exp(−0.04354 × expected score loss in percentage points) − 3.1669` (clamped to 0–100), using the published Lichess move-accuracy curve for each player’s moves, using the evaluation conversion documented above. A player’s accuracy appears only when every one of their moves has both position evaluations. It is an original estimate, not Chess.com accuracy. Classification counts update as evaluations arrive, by player and original-game move only. An em dash indicates missing evidence or an unsupported classification. Game ratings and opening, tactics, strategy, and endgame assessments are unavailable until validated models and detectors are implemented; they are never fabricated.
 
-Brilliant is a conservative depth-18 heuristic requiring an engine-preferred, non-capturing piece move and an engine line that captures it and ends at least three pawns down in material. It is provisional, not Chess.com’s algorithm, and can miss sacrifices. Great is a provisional only-good-move heuristic requiring two same-depth candidate lines and a material difference in expected score; it is not Chess.com’s algorithm.
+Brilliant is a conservative depth-18 heuristic requiring an engine-preferred piece move and a legal engine line that captures the offered piece and ends at least three pawns down in material. Capturing moves may qualify; matching search depths are required. It is provisional, not Chess.com’s algorithm, and can miss sacrifices. Great is a provisional only-good-move heuristic requiring two same-depth candidate lines and a material difference in expected score; it is not Chess.com’s algorithm.
 
 The board shows the engine’s best-move arrow for the selected analyzed position by default. It can be turned off in Settings. Click a move in any engine line to explore it. Up to three ranked candidate lines are shown when the engine returns them. Variations are preserved while the game is open.
 
@@ -52,4 +52,6 @@ The MultiPV review and critical-position refinement are independently implemente
 
 ## Coaching overhaul
 
-The coach can identify a legally demonstrated lost defender, an immediate capture without legal recapture, and a narrow checking fork supported by a replayed engine continuation. These facts are not proof of a forced material win. The review includes provisional critical moments, evidence-backed observations when repeated, and a retry flow that compares moves at matching search depths. See [the overhaul status](docs/COACHING-OVERHAUL.md) for what remains unimplemented or unverified.
+The coach can identify a legally demonstrated lost defender, an immediate capture without legal recapture, and a checking fork, a double attack, or an absolute pin supported by a replayed engine continuation. These facts are not proof of a forced material win. The review includes provisional critical moments, evidence-backed observations when repeated, and a retry flow that compares moves at matching search depths. See [the overhaul status](docs/COACHING-OVERHAUL.md) for what remains unimplemented or unverified.
+
+Run `node scripts/benchmark-engine.cjs` for a small local Stockfish MultiPV comparison. This is a smoke benchmark, not a browser or full-game performance measurement.

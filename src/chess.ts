@@ -21,9 +21,9 @@ export type Classification='Great'|'Brilliant'|'Book'|'Miss'|'Best'|'Excellent'|
 export function classify(before:Evaluation, after:Evaluation, move:Move, allowBook=true, knownBook=isBookMove(move)):Classification { const sign=move.color==='w'?1:-1; const loss=Math.max(0, expectedScore(sign*scoreWhite(before))-expectedScore(sign*scoreWhite(after))); if(allowBook&&knownBook&&loss<.10) return 'Book'; if(loss<=.05 && isVerifiedSacrifice(move,before,after)) return 'Brilliant'; if(loss<=.05 && isGreatMove(move,before,after)) return 'Great'; if(before.depth>=16 && after.depth===before.depth && before.bestmove && before.bestmove!==move.lan && before.mate!=null && sign*before.mate>0 && !(after.mate!=null && sign*after.mate>0)) return 'Miss'; if(loss<=.02 && before.bestmove && before.bestmove.slice(0,4)===move.from+move.to && (!move.promotion || before.bestmove[4]===move.promotion)) return 'Best'; if(loss<=.02)return 'Excellent'; if(loss<=.05)return 'Good'; if(loss<=.1)return 'Inaccuracy'; if(loss<=.2)return 'Mistake'; return 'Blunder'; }
 /** A provisional only-good-move signal; it requires a verified, same-depth runner-up. */
 export function isGreatMove(move:Move,before:Evaluation,after:Evaluation):boolean {
- if(before.depth<16||after.depth<16||before.bestmove!==move.lan||move.captured||move.promotion||new Chess(move.before).isCheck()||(before.lines?.length??0)<2)return false;
+ if(before.depth<16||after.depth!==before.depth||before.bestmove!==move.lan||(before.lines?.length??0)<2||new Chess(move.before).moves().length<2)return false;
  const [best,second]=before.lines!;if(!best||!second||best.depth!==second.depth||best.depth<16||best.pv[0]!==move.lan||!second.pv[0]||second.pv[0]===move.lan)return false;
  const sign=move.color==='w'?1:-1;const top=expectedScore(sign*scoreWhite(best)),runner=expectedScore(sign*scoreWhite(second)),result=expectedScore(sign*scoreWhite(after));
- return top<.93&&result>=.45&&top-runner>=.10;
+ return top<.93&&result>=.45&&top-runner>=.10&&top-result<=.02;
 }
 export function formatUci(fen:string, pv:string[], limit=5):string { const chess=new Chess(fen); const parts:string[]=[]; for(const u of pv.slice(0,limit)){ try{const m=chess.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'}); if(!m)break; parts.push(m.san);}catch{break;} } return parts.join(' '); }

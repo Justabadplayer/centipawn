@@ -35,3 +35,33 @@ describe('checking fork evidence',()=>{
   expect(tacticalEvidence(m,evaluation(['g5f3','e1f1','a8b8']))).toBeUndefined();
  });
 });
+
+describe('double attacks',()=>{
+ it('describes two legal threats and a realized capture as a conditional line',()=>{
+  const c=new Chess('7k/8/8/2n5/8/8/3Q3P/R6K w - - 0 1');const m=c.move('h3');
+  const e=tacticalEvidence(m,evaluation(['c5b3','d2d1','b3a1']));
+  expect(e?.motif).toBe('double-attack');expect(e?.text).toContain('rook on a1');expect(e?.text).toContain('queen on d2');expect(e?.text).toContain('One Stockfish line');
+ });
+ it('does not assert a double attack when the continuation is illegal',()=>{
+  const c=new Chess('7k/8/8/2n5/8/8/3Q3P/R6K w - - 0 1');const m=c.move('h3');
+  expect(tacticalEvidence(m,evaluation(['c5b3','d2d1','b3h8']))).toBeUndefined();
+ });
+});
+
+describe('absolute pins',()=>{
+ it('identifies a single pinned blocker captured in the legal engine line',()=>{
+  const c=new Chess('r6k/8/8/8/8/8/P3N2P/4K3 w - - 0 1');const m=c.move('a3');
+  const evidence=tacticalEvidence(m,evaluation(['a8e8','h2h3','e8e2']));
+  expect(evidence?.motif).toBe('absolute-pin');expect(evidence?.text).toContain('knight on e2');
+ });
+ it('does not claim a pin when another piece blocks the ray',()=>{
+  const c=new Chess('r6k/8/8/8/4P3/8/P3N2P/4K3 w - - 0 1');const m=c.move('a3');
+  expect(tacticalEvidence(m,evaluation(['a8e8','h2h3','e8e4']))?.motif).not.toBe('absolute-pin');
+ });
+});
+
+it('does not claim a capture without an immediate recapture necessarily wins material',()=>{
+ const c=new Chess('4k3/8/5b2/6N1/8/8/3Q4/4K3 w - - 0 1');const m=c.move('Qd1');
+ const text=tacticalEvidence(m,evaluation(['f6g5']))?.text??'';
+ expect(text).toContain('no immediate legal recapture');expect(text).not.toMatch(/wins|forced material/);
+});

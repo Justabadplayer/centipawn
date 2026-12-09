@@ -6,7 +6,7 @@ The goal is reliable, local, evidence-backed review. Items below distinguish imp
 
 - [x] Compare a legal capture in the played position with the same capture before the move. Explain a lost defender only when the moved piece could legally recapture before the move and no immediate recapture remains afterward.
 - [x] Show target and attacker highlights from the same evidence used by the coach.
-- [x] Describe a narrow checking fork only when the same checking piece captures another piece in a legal engine continuation.
+- [x] Describe a narrow checking fork, double attack, and absolute pin only with a replayable supporting continuation. These do not establish a forced win.
 - [x] List up to three provisional critical moments with matching-depth evaluations; offer solution navigation from the retry flow.
 - [x] Summarize repeated, individually supported defender and checking-fork observations without claiming forced material loss.
 - [x] Allow Miss for a lost engine-reported mate even if a large advantage remains, when searches have matching depth.
@@ -28,3 +28,5 @@ The goal is reliable, local, evidence-backed review. Items below distinguish imp
 - [ ] Verify public imports, installed-extension transfer, deployed Pages build, exact Stockfish corresponding source and all asset licenses.
 
 The implemented detector describes a legal capture and the absence of an immediate legal recapture. It does not claim the capture wins material or that other defensive resources fail. The current single-PV continuation is not a proof that a tactic is forced.
+
+The initial authored position corpus in `tests/fixtures` is a regression set; it is not independently reviewed or large enough to measure precision or recall. The MultiPV microbenchmark does not measure a complete browser review.
