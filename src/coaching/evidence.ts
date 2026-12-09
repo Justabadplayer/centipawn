@@ -2,7 +2,7 @@ import {Chess, type Move, type Square} from 'chess.js';
 import type {Evaluation} from '../chess';
 
 export type CoachingEvidence = {
-  motif: 'lost-defender' | 'unrecaptured-capture' | 'checkmate';
+  motif: 'lost-defender' | 'unrecaptured-capture' | 'checking-fork' | 'checkmate';
   confidence: 'verified-fact' | 'engine-line';
   target?: Square;
   attacker?: Square;
@@ -26,7 +26,21 @@ export function tacticalEvidence(move:Move, after?:Evaluation):CoachingEvidence 
   const board=new Chess(move.after), capture=fromUci(board,after.pv[0]);
   if(!capture) return;
   if(board.isCheckmate()) return {motif:'checkmate',confidence:'verified-fact',attacker:capture.from,target:capture.to,continuation:[capture.lan],text:`After ${move.san}, the opponent can play ${capture.san}, which is checkmate.`};
-  if(!capture.captured) return;
+  if(!capture.captured) {
+    // A narrow, replayable checking fork: the checking piece captures a second
+    // target after the king moves. Do not generalize this to all double attacks.
+    if(capture.san.includes('+') && after.pv.length>=3) {
+      const king=board.board().flat().find(p=>p?.type==='k'&&p.color===move.color);
+      const checking=king && board.attackers(king.square,capture.color).includes(capture.to);
+      const reply=fromUci(board,after.pv[1]);
+      const follow=reply&&fromUci(board,after.pv[2]);
+      if(checking && reply?.piece==='k' && follow?.captured && follow.from===capture.to) {
+        const target=capturedSquare(follow);
+        return {motif:'checking-fork',confidence:'engine-line',target,attacker:capture.from,continuation:[capture.lan,reply.lan,follow.lan],text:`${capture.san} checks your king and attacks your ${names[follow.captured]} on ${target}. One Stockfish line continues ${reply.san} ${follow.san}, capturing the ${names[follow.captured]}.`};
+      }
+    }
+    return;
+  }
   const target=capturedSquare(capture);
   const recaptures=board.moves({verbose:true}).filter(reply=>reply.to===capture.to && !!reply.captured);
   if(recaptures.length) return;

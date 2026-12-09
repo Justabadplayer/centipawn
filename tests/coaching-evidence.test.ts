@@ -23,3 +23,15 @@ describe('causal coaching evidence',()=>{
   expect(tacticalEvidence(m,evaluation(['f6f1']))).toBeUndefined();
  });
 });
+
+describe('checking fork evidence',()=>{
+ it('explains a checking fork demonstrated by a legal continuation',()=>{
+  const c=new Chess('k7/8/8/6n1/8/8/P2Q4/4K3 w - - 0 1');const m=c.move('a3');
+  const e=tacticalEvidence(m,evaluation(['g5f3','e1f1','f3d2']));
+  expect(e?.motif).toBe('checking-fork');expect(e?.target).toBe('d2');expect(e?.text).toContain('queen on d2');
+ });
+ it('does not claim a fork when the continuation does not capture the second target',()=>{
+  const c=new Chess('k7/8/8/6n1/8/8/P2Q4/4K3 w - - 0 1');const m=c.move('a3');
+  expect(tacticalEvidence(m,evaluation(['g5f3','e1f1','a8b8']))).toBeUndefined();
+ });
+});
