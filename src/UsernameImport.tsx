@@ -1,7 +1,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {fetchRecentGames,type GameService,type ImportGame} from './gameImport';
 
-export function UsernameImport({onImport}:{onImport:(pgn:string)=>void}) {
+export function UsernameImport({onImport}:{onImport:(pgn:string,service:GameService)=>void}) {
   const [service,setService]=useState<GameService>('chesscom');
   const [username,setUsername]=useState('');
   const [games,setGames]=useState<ImportGame[]>([]);
@@ -24,6 +24,6 @@ export function UsernameImport({onImport}:{onImport:(pgn:string)=>void}) {
       <button type="submit" disabled={loading}>{loading?'Loading…':'Find games'}</button>
     </form>
     {status&&<p className="import-status" role="status">{status}</p>}
-    {games.length>0&&<div className="recent-games" aria-label="Recent games">{games.map((game,i)=><button key={i} onClick={()=>onImport(game.pgn)} title="Analyze this game"><span>{game.white} vs {game.black}</span><span>{game.result}{game.date&&` · ${game.date}`}</span></button>)}</div>}
+    {games.length>0&&<div className="recent-games" aria-label="Recent games">{games.map((game,i)=><button key={i} onClick={()=>onImport(game.pgn,service)} title="Analyze this game"><span>{game.white} vs {game.black}</span><span>{game.result}{game.date&&` · ${game.date}`}</span></button>)}</div>}
   </section>;
 }
