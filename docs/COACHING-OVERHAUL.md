@@ -11,6 +11,7 @@ The goal is reliable, local, evidence-backed review. Items below distinguish imp
 - [x] Do not label a move Best, Great, or Brilliant when the adjacent evaluation indicates a substantial loss.
 - [x] Preserve evaluated game positions in memory across variation navigation, including when IndexedDB is unavailable.
 - [x] Gracefully fall back when browser preference storage is blocked; wait for cache writes to finish.
+- [x] Reject cancelled or failed worker searches, including cancellation during startup, and stop timed-out workers.
 - [x] Add a provisional retry flow, hints and depth-matched expected-score comparison. A close result is not a guarantee of equal objective strength.
 - [x] Add unit tests for defender evidence, false positives, contradictory Best labels, and retry comparisons.
 
@@ -19,7 +20,7 @@ The goal is reliable, local, evidence-backed review. Items below distinguish imp
 - [ ] Establish a licensed, independently reviewed tactical corpus and measure precision, recall, relevance, abstention, latency, and memory on desktop and mobile.
 - [ ] Detect and validate additional tactical motifs, compensation, missed material and defensive opportunities without equating a legal capture with a forced win.
 - [ ] Rework and calibrate mate transitions, Brilliant, Great and Miss; review accuracy stability across depths.
-- [ ] Benchmark a fast initial pass and selective MultiPV against the existing search; implement safe prioritization, cancellation, cache bounds and worker recovery.
+- [ ] Benchmark a fast initial pass and selective MultiPV against the existing search; implement safe prioritization, bounded caching and user-facing retry after worker failures; validate cancellation in a real browser.
 - [ ] Validate the provisional critical-moment ranking against a representative game corpus; add evidence-backed summaries and carefully validated positional coaching.
 - [ ] Validate retry, variation and annotations in real browsers and on mobile, including alternate moves, promotions and accessibility.
 - [ ] Verify public imports, installed-extension transfer, deployed Pages build, exact Stockfish corresponding source and all asset licenses.
