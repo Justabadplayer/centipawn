@@ -23,6 +23,22 @@ function capturedSquare(move:Move):Square {
  return move.flags.includes('e') ? `${move.to[0]}${move.from[1]}` as Square : move.to;
 }
 
+/** Explain only what the legal first move of the preferred line actually does. */
+function preferredAlternative(move:Move,before?:Evaluation):string | undefined {
+ if(!before || before.depth<=0 || before.pv[0]===move.lan)return;
+ const {moves,positions}=continuation(move.before,before.pv);
+ const best=moves[0];
+ if(!best || best.lan===move.lan)return;
+ if(positions[0].isCheckmate())return `Instead, ${best.san} would have delivered checkmate.`;
+ if(best.captured) {
+  const target=`the opponent's ${names[best.captured]} on ${capturedSquare(best)}`;
+  if(moves[1]?.captured && moves[1].to===best.to)
+   return `Stockfish preferred ${best.san}, capturing ${target}; its line continues ${moves[1].san}, recapturing.`;
+  return `Stockfish preferred ${best.san}, capturing ${target}.`;
+ }
+ return `Stockfish preferred ${best.san} before this move.`;
+}
+
 /** Explain an actual legal continuation, rather than guessing at tactical intent. */
 function consequence(move:Move,afterEval?:Evaluation):string | undefined {
  if(!afterEval || afterEval.depth<=0)return;
@@ -58,10 +74,11 @@ export function coachText(move:Move, quality?:Classification, before?:Evaluation
  if(after.isCheckmate())return `${move.san} delivers checkmate.`;
  if(quality&&errors.includes(quality)) {
   const details:string[]=[];
-  if(quality==='Miss'&&before?.mate!=null)details.push('Stockfish found a forced mate before this move, but no longer sees it afterward.');
+  const sign=move.color==='w'?1:-1;
+  if(quality==='Miss' && before && afterEval && before.depth>0 && before.depth===afterEval.depth && before.mate!=null && sign*before.mate>0 && !(afterEval.mate!=null && sign*afterEval.mate>0)) details.push('Stockfish found a forced mate for your side before this move, but no longer sees it at the same search depth afterward.');
   const reason=tacticalEvidence(move,afterEval)?.text ?? consequence(move,afterEval);if(reason)details.push(reason);
   else details.push(`Stockfish evaluates the position as less favorable after ${move.san}, but the available line does not show a clear tactical reason.`);
-  if(before?.depth && before.pv.length && before.pv[0]!==move.lan){const alternative=formatUci(move.before,before.pv,1);if(alternative)details.push(`Stockfish preferred ${alternative} before this move.`)}
+  const alternative=preferredAlternative(move,before);if(alternative)details.push(alternative);
   return details.join(' ');
  }
  const details:string[]=[];
@@ -70,7 +87,7 @@ export function coachText(move:Move, quality?:Classification, before?:Evaluation
  if(after.isCheck())details.push(`${move.san} gives check.`);
  else if(move.flags.includes('k')||move.flags.includes('q'))details.push(`${move.san} castles the king and rook.`);
  else if(move.promotion)details.push(`The pawn promotes to a ${names[move.promotion]} on ${move.to}.`);
- else if(move.captured)details.push(`The ${names[move.piece]} captures a ${names[move.captured]} on ${move.to}.`);
+ else if(move.captured)details.push(`The ${names[move.piece]} captures a ${names[move.captured]} on ${capturedSquare(move)}.`);
  else if(!details.length)details.push(`The ${names[move.piece]} moves from ${move.from} to ${move.to}.`);
  if(quality==='Best')details.push('Stockfish selected this as its preferred move.');
  return details.join(' ');
