@@ -49,3 +49,9 @@ describe('evidence-based mistake coaching',()=>{
   expect(coachText(board.move('dxe3'),'Good')).toContain('pawn on e4');
  });
 });
+
+it('explains a conditional capture in a legal preferred continuation',()=>{
+ const move=parseGame('1. e4 d5 2. exd5 b6 *').moves[3];
+ const text=coachText(move,'Mistake',evaluation(['g8f6','g1f3','f6d5']));
+ expect(text).toContain('One possible continuation');expect(text).toContain('pawn on d5');
+});

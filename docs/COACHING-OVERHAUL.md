@@ -16,6 +16,9 @@ The goal is reliable, local, evidence-backed review. Items below distinguish imp
 - [x] Reject cancelled or failed worker searches, including cancellation during startup, and stop timed-out workers.
 - [x] Add a provisional retry flow, hints and depth-matched expected-score comparison. A close result is not a guarantee of equal objective strength.
 - [x] Add unit tests for defender evidence, false positives, contradictory Best labels, and retry comparisons.
+- [x] Identify a narrow discovered attack only when a legal engine line demonstrates the newly uncovered slider capturing the same target; replay tactic and preferred-move lines on the board.
+- [x] Suppress move labels when adjacent engine scores are incomplete or have different search depths.
+- [x] Let a user explicitly save reviews for one side on this browser, view repeated supported observations with linked examples, and retry saved mistakes on a simple local schedule. The schedule is not a measure of mastery.
 
 ## Still required
 
@@ -25,6 +28,7 @@ The goal is reliable, local, evidence-backed review. Items below distinguish imp
 - [ ] Benchmark a fast initial pass and selective MultiPV against the existing search; implement safe prioritization, bounded caching and user-facing retry after worker failures; validate cancellation in a real browser.
 - [ ] Validate the provisional critical-moment ranking against a representative game corpus; expand and validate summaries and add carefully validated positional coaching.
 - [ ] Validate retry, variation and annotations in real browsers and on mobile, including alternate moves, promotions and accessibility.
+- [ ] Validate the new personal history, scheduled practice, and explanation-line navigation in real browsers and on mobile. The history is browser-local, capped at 100 explicitly saved reviews, and is not account sync.
 - [ ] Verify public imports, installed-extension transfer, deployed Pages build, exact Stockfish corresponding source and all asset licenses.
 
 The implemented detector describes a legal capture and the absence of an immediate legal recapture. It does not claim the capture wins material or that other defensive resources fail. The current single-PV continuation is not a proof that a tactic is forced.

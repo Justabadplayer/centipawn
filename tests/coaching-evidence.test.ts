@@ -65,3 +65,15 @@ it('does not claim a capture without an immediate recapture necessarily wins mat
  const text=tacticalEvidence(m,evaluation(['f6g5']))?.text??'';
  expect(text).toContain('no immediate legal recapture');expect(text).not.toMatch(/wins|forced material/);
 });
+
+describe('discovered attack evidence',()=>{
+ it('reports a slider uncovered by the opponent only when a legal line captures the same target',()=>{
+  const board=new Chess('k7/8/8/2b5/3p4/8/P4Q1P/7K w - - 0 1');const move=board.move('a3');
+  const evidence=tacticalEvidence(move,evaluation(['d4d3','h2h3','c5f2']));
+  expect(evidence?.motif).toBe('discovered-attack');expect(evidence?.text).toContain('queen on f2');expect(evidence?.text).toContain('One Stockfish line');
+ });
+ it('does not label an illegal or unrelated continuation as a discovered attack',()=>{
+  const board=new Chess('k7/8/8/2b5/3p4/8/P4Q1P/7K w - - 0 1');const move=board.move('a3');
+  expect(tacticalEvidence(move,evaluation(['d4d3','h2h3','c5g1']))?.motif).not.toBe('discovered-attack');
+ });
+});

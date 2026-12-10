@@ -36,6 +36,10 @@ function preferredAlternative(move:Move,before?:Evaluation):string | undefined {
    return `Stockfish preferred ${best.san}, capturing ${target}; its line continues ${moves[1].san}, recapturing.`;
   return `Stockfish preferred ${best.san}, capturing ${target}.`;
  }
+ if(moves[1] && moves[2]?.captured) {
+  const reply=moves[1],follow=moves[2];
+  return `Stockfish preferred ${best.san}. One possible continuation is ${reply.san} ${follow.san}, capturing the opponent's ${names[follow.captured!]} on ${capturedSquare(follow)}.`;
+ }
  return `Stockfish preferred ${best.san} before this move.`;
 }
 

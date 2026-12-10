@@ -14,6 +14,10 @@ export function parseGame(pgn: string): Game {
 export function moveInFen(fen:string, from:Square, to:Square, promotion='q') { const c=new Chess(fen); try { return c.move({from,to,promotion}); } catch { return null; } }
 export type EngineLine = { cp?: number; mate?: number; depth:number; pv:string[] };
 export type Evaluation = EngineLine & { bestmove?:string; lines?:EngineLine[] };
+/** Do not judge a move by incomplete scores or searches at different depths. */
+export function comparableEvaluations(before?:Evaluation,after?:Evaluation):boolean {
+  return !!before && !!after && before.depth>0 && before.depth===after.depth && (before.cp!=null||before.mate!=null) && (after.cp!=null||after.mate!=null);
+}
 export function scoreWhite(e:Evaluation):number { return e.mate != null ? (e.mate>0 ? 10000 : -10000) : (e.cp ?? 0); }
 export function formatEval(e?:Evaluation):string { if(!e) return '—'; if(e.mate != null) return `${e.mate<0?'-':''}M${Math.abs(e.mate)}`; return `${(e.cp??0)>=0?'+':''}${((e.cp??0)/100).toFixed(2)}`; }
 export function expectedScore(cp:number):number { return 1/(1+Math.exp(-0.00368208*Math.max(-10000,Math.min(10000,cp)))); }

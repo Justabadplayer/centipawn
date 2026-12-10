@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {Chess} from 'chess.js';
-import {parseGame, classify, formatEval, formatUci, moveInFen} from '../src/chess';
+import {parseGame, classify, formatEval, formatUci, moveInFen, comparableEvaluations} from '../src/chess';
 
 describe('PGN parsing and navigation',()=>{
  it('retains the starting position, players and every game position',()=>{const g=parseGame('[White "Alice"]\n[Black "Bob"]\n\n1. e4 e5 2. Nf3 Nc6 *');expect(g.headers.White).toBe('Alice');expect(g.positions).toHaveLength(5);expect(new Chess(g.positions[4]).get('c6')?.type).toBe('n');});
@@ -24,4 +24,12 @@ describe('contradictory engine results',()=>{
   const move=parseGame('1. e4 *').moves[0];
   expect(classify({cp:100,depth:16,pv:['e2e4'],bestmove:'e2e4'},{cp:-700,depth:16,pv:[]},move,false)).toBe('Blunder');
  });
+});
+
+it('requires same-depth completed scores before comparing moves',()=>{
+ const evalAt=(depth:number,cp?:number)=>({depth,cp,pv:[]});
+ expect(comparableEvaluations(evalAt(16,0),evalAt(16,10))).toBe(true);
+ expect(comparableEvaluations(evalAt(16,0),evalAt(12,10))).toBe(false);
+ expect(comparableEvaluations(evalAt(16),evalAt(16,10))).toBe(false);
+ expect(comparableEvaluations(undefined,evalAt(16,10))).toBe(false);
 });
