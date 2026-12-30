@@ -9,7 +9,8 @@
     "test": "vitest run",
     "preview": "vite preview --host 0.0.0.0",
     "extension:zip": "cd extension && zip -r ../centipawn-extension.zip .",
-    "test:browser": "node scripts/browser-smoke.mjs"
+    "test:browser": "node scripts/browser-smoke.mjs",
+    "test:coach-browser": "node scripts/coach-review-smoke.mjs"
   },
   "dependencies": {
     "chess.js": "^1.4.0",

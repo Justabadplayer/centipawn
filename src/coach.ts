@@ -1,6 +1,7 @@
 import {Chess,type Move,type Square} from 'chess.js';
 import {formatUci,type Evaluation,type Classification} from './chess';
-import {tacticalEvidence} from './coaching/evidence';
+import {tacticalEvidence,type CoachingEvidence} from './coaching/evidence';
+import {coachPhrase} from './coaching/phrases';
 
 const names:Record<string,string>={p:'pawn',n:'knight',b:'bishop',r:'rook',q:'queen',k:'king'};
 const errors:Classification[]=['Inaccuracy','Mistake','Miss','Blunder'];
@@ -40,6 +41,13 @@ function preferredAlternative(move:Move,before?:Evaluation):string | undefined {
   const reply=moves[1],follow=moves[2];
   return `Stockfish preferred ${best.san}. One possible continuation is ${reply.san} ${follow.san}, capturing the opponent's ${names[follow.captured!]} on ${capturedSquare(follow)}.`;
  }
+ // A legal attack by the moved piece in the preferred position is factual.
+ try{
+  const fields=positions[0].fen().split(' ');fields[1]=best.color;fields[3]='-';
+  const original=new Chess(move.before);
+  const target=new Chess(fields.join(' ')).moves({square:best.to,verbose:true}).find(m=>m.captured&&m.captured!=='k'&&!original.attackers(m.to,best.color).includes(best.from));
+  if(target?.captured)return coachPhrase('betterAttack',move.before+best.lan,{best:best.san,bestPiece:names[best.promotion??best.piece],bestTarget:names[target.captured]});
+ }catch{/* Retain the verified SAN fallback. */}
  return `Stockfish preferred ${best.san} before this move.`;
 }
 
@@ -73,14 +81,14 @@ function consequence(move:Move,afterEval?:Evaluation):string | undefined {
 }
 
 /** Descriptions are limited to the board, legal engine lines and engine evaluations. */
-export function coachText(move:Move, quality?:Classification, before?:Evaluation, afterEval?:Evaluation):string {
+export function coachText(move:Move, quality?:Classification, before?:Evaluation, afterEval?:Evaluation,providedEvidence?:CoachingEvidence|null):string {
  const after=new Chess(move.after);
  if(after.isCheckmate())return `${move.san} delivers checkmate.`;
  if(quality&&errors.includes(quality)) {
   const details:string[]=[];
   const sign=move.color==='w'?1:-1;
   if(quality==='Miss' && before && afterEval && before.depth>0 && before.depth===afterEval.depth && before.mate!=null && sign*before.mate>0 && !(afterEval.mate!=null && sign*afterEval.mate>0)) details.push('Stockfish found a forced mate for your side before this move, but no longer sees it at the same search depth afterward.');
-  const reason=tacticalEvidence(move,afterEval)?.text ?? consequence(move,afterEval);if(reason)details.push(reason);
+  const reason=(providedEvidence===undefined?tacticalEvidence(move,afterEval):providedEvidence)?.text ?? consequence(move,afterEval);if(reason)details.push(reason);
   else details.push(`Stockfish evaluates the position as less favorable after ${move.san}, but the available line does not show a clear tactical reason.`);
   const alternative=preferredAlternative(move,before);if(alternative)details.push(alternative);
   return details.join(' ');

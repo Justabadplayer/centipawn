@@ -20,6 +20,10 @@ The goal is reliable, local, evidence-backed review. Items below distinguish imp
 - [x] Suppress move labels when adjacent engine scores are incomplete or have different search depths.
 - [x] Let a user explicitly save reviews for one side on this browser, view repeated supported observations with linked examples, and retry saved mistakes on a simple local schedule. The schedule is not a measure of mastery.
 
+- [x] Add a local, deterministic phrase library with 248 modular templates, board-backed tactical and positional observations, and an opening-study suggestion for repeated early errors.
+- [x] Display color-coded, optional arrows for verified current-board attacks, defenses, and open lines; future engine threats show the first legal reply only.
+- [x] Display played and preferred moves in a compact review row with legally replayable, numbered continuation moves.
+
 ## Still required
 
 - [ ] Establish a licensed, independently reviewed tactical corpus and measure precision, recall, relevance, abstention, latency, and memory on desktop and mobile.
