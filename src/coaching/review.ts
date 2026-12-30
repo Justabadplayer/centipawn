@@ -1,6 +1,6 @@
 import {Chess,type Color,type Move} from 'chess.js';
 import {coachText} from '../coach';
-import {comparableEvaluations,type Classification,type Evaluation,type Game} from '../chess';
+import {comparableEvaluations,matchingEvaluations,type Classification,type Evaluation,type Game} from '../chess';
 import {coachMove,COACH_COLORS,type BoardCoachRecord,type CoachExplanation} from './boardCoach';
 import {coachPhrase,type PhraseKind} from './phrases';
 import {tacticalEvidence,type CoachingEvidence} from './evidence';
@@ -33,6 +33,7 @@ export type ReviewCoach=CoachExplanation & {evidence?:CoachingEvidence};
 /** Produces one explanation and matching markings from the actual board.
  * Future tactics use only a legal first reply as a threat arrow. */
 export function reviewCoach(move:Move,quality:Classification|undefined,before:Evaluation|undefined,after:Evaluation|undefined,view:Color,history:readonly Move[]=[]):ReviewCoach{
+ const pair=matchingEvaluations(before,after);if(pair)[before,after]=pair;
  const r=record(move,history.length+1,quality,before,after);
  const own=move.color===view,seed=move.before+'|'+move.lan,actor=own?'You':'They';
  const validQuality=comparableEvaluations(before,after)?quality:undefined;

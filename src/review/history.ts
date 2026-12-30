@@ -1,4 +1,4 @@
-import {comparableEvaluations,type Classification, type Evaluation, type Game} from '../chess';
+import {matchingEvaluations,type Classification, type Evaluation, type Game} from '../chess';
 import {tacticalEvidence, type CoachingEvidence} from '../coaching/evidence';
 
 export type Observation={motif:CoachingEvidence['motif']; index:number};
@@ -12,10 +12,10 @@ export function makeReview(game:Game,evals:Record<number,Evaluation>,labels:(Cla
  const id=JSON.stringify([name,game.startFen,game.moves.map(m=>m.lan)]);
  const observations:Observation[]=[],practice:number[]=[];
  game.moves.forEach((move,index)=>{
-  const before=evals[index],after=evals[index+1];
-  if(move.color!==color||!before||before.depth<12||!comparableEvaluations(before,after)||!['Mistake','Miss','Blunder'].includes(labels[index]??''))return;
+  const pair=matchingEvaluations(evals[index],evals[index+1]);
+  if(move.color!==color||!pair||pair[0].depth<12||!['Mistake','Miss','Blunder'].includes(labels[index]??''))return;
   practice.push(index);
-  const evidence=tacticalEvidence(move,after);
+  const evidence=tacticalEvidence(move,pair[1]);
   if(evidence && evidence.motif!=='checkmate')observations.push({motif:evidence.motif,index});
  });
  return {id,player:name,color,pgn:game.pgn,observations,practice,savedAt:now};

@@ -24,6 +24,9 @@ The goal is reliable, local, evidence-backed review. Items below distinguish imp
 - [x] Display color-coded, optional arrows for verified current-board attacks, defenses, and open lines; future engine threats show the first legal reply only.
 - [x] Display played and preferred moves in a compact review row with legally replayable, numbered continuation moves.
 
+- [x] Preserve the candidate pass and verify every original-game position with a deeper single-PV search; choose matching-depth pairs throughout review, even while the deeper pass is incomplete.
+- [x] Use a consistent, saturating centipawn-to-graph conversion and aggregate move accuracy with equal arithmetic and harmonic means rather than a simple average. The estimate is not CAPS2.
+
 ## Still required
 
 - [ ] Establish a licensed, independently reviewed tactical corpus and measure precision, recall, relevance, abstention, latency, and memory on desktop and mobile.
